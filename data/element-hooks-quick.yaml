@@ -1,0 +1,218 @@
+# The element ids and the hooks of the Qt Quick Controls (Basic) elements of Qt 6, taken from
+# data/elements-quick.yaml (the manifest is authoritative). A hook is what the Basic QML of that control
+# names: a delegate item (background, contentItem ...), a state (control.visualFocus ...), a property or a
+# type. The build turns this into a C++ table; [Element.<id>] overrides are checked against the ids. An id
+# with `hooks: []` has no visual delegate of its own; an override for it is accepted and reported as not
+# applicable.
+- id: control
+  hooks: ["background", "contentItem"]
+- id: container
+  hooks: ["background", "contentItem"]
+- id: abstract-button
+  hooks: ["background", "contentItem", "control.visualFocus"]
+- id: action
+  hooks: []
+- id: action-group
+  hooks: []
+- id: button-group
+  hooks: []
+- id: calendar
+  hooks: []
+- id: calendar-month-grid
+  hooks: ["background", "contentItem", "delegate"]
+- id: calendar-day-of-week-row
+  hooks: ["background", "contentItem", "delegate"]
+- id: calendar-week-number-column
+  hooks: ["background", "contentItem", "delegate"]
+- id: calendar-model
+  hooks: []
+- id: button
+  hooks: ["background", "contentItem", "control.visualFocus", "control.flat", "control.highlighted"]
+- id: round-button
+  hooks: ["background", "contentItem", "control.radius"]
+- id: delay-button
+  hooks: ["background", "contentItem", "progress", "control.visualFocus"]
+- id: delay-button-progress
+  hooks: ["width", "color", "padding"]
+- id: tool-button
+  hooks: ["background", "contentItem", "control.visualFocus"]
+- id: tab-button
+  hooks: ["background", "contentItem", "control.visualFocus"]
+- id: check-box
+  hooks: ["indicator", "contentItem", "control.visualFocus"]
+- id: check-box-indicator
+  hooks: ["color", "border.color", "border.width", "ColorImage", "Rectangle"]
+- id: radio-button
+  hooks: ["indicator", "contentItem", "control.visualFocus"]
+- id: radio-button-indicator
+  hooks: ["color", "border.color", "border.width", "radius", "Rectangle"]
+- id: switch
+  hooks: ["indicator", "contentItem", "control.visualFocus"]
+- id: switch-indicator
+  hooks: ["color", "radius", "border.color", "border.width", "padding"]
+- id: switch-handle
+  hooks: ["color", "radius", "border.color", "border.width"]
+- id: item-delegate
+  hooks: ["background", "contentItem", "control.visualFocus", "control.highlighted"]
+- id: check-delegate
+  hooks: ["indicator", "background", "contentItem", "control.visualFocus"]
+- id: check-delegate-indicator
+  hooks: ["color", "border.color", "border.width", "ColorImage", "Rectangle"]
+- id: radio-delegate
+  hooks: ["indicator", "background", "contentItem", "control.visualFocus"]
+- id: radio-delegate-indicator
+  hooks: ["color", "radius", "border.color", "border.width"]
+- id: switch-delegate
+  hooks: ["indicator", "background", "contentItem", "control.visualFocus"]
+- id: switch-delegate-indicator
+  hooks: ["color", "radius", "border.width", "border.color", "padding"]
+- id: switch-delegate-handle
+  hooks: ["color", "radius", "border.color", "border.width"]
+- id: swipe-delegate
+  hooks: ["background", "contentItem", "swipe", "control.visualFocus"]
+- id: combo-box
+  hooks: ["background", "contentItem", "indicator", "popup", "delegate", "control.visualFocus", "control.editable"]
+- id: combo-box-indicator
+  hooks: ["ColorImage", "color", "source", "opacity"]
+- id: combo-box-popup
+  hooks: ["background", "contentItem", "T.ScrollIndicator.vertical"]
+- id: combo-box-delegate
+  hooks: ["text", "font.weight", "highlighted"]
+- id: spin-box
+  hooks: ["background", "contentItem", "up.indicator", "down.indicator", "control.editable"]
+- id: spin-box-up-indicator
+  hooks: ["color", "border.color", "border.width", "Rectangle"]
+- id: spin-box-down-indicator
+  hooks: ["color", "border.color", "border.width", "Rectangle"]
+- id: double-spin-box
+  hooks: ["background", "contentItem", "up.indicator", "down.indicator"]
+- id: double-spin-box-up-indicator
+  hooks: ["color", "border.color", "border.width", "Rectangle"]
+- id: double-spin-box-down-indicator
+  hooks: ["color", "border.color", "border.width", "Rectangle"]
+- id: slider
+  hooks: ["background", "handle", "control.visualFocus", "control.horizontal"]
+- id: slider-handle
+  hooks: ["color", "radius", "border.color", "border.width"]
+- id: range-slider
+  hooks: ["background", "first.handle", "second.handle", "control.visualFocus"]
+- id: range-slider-first-handle
+  hooks: ["color", "radius", "border.color", "border.width"]
+- id: range-slider-second-handle
+  hooks: ["color", "radius", "border.color", "border.width"]
+- id: dial
+  hooks: ["background", "handle", "control.visualFocus"]
+- id: dial-background
+  hooks: ["color", "progress", "startAngle", "endAngle"]
+- id: dial-handle
+  hooks: ["color", "source", "transform"]
+- id: progress-bar
+  hooks: ["background", "contentItem", "indeterminate"]
+- id: progress-bar-content
+  hooks: ["progress", "indeterminate", "color"]
+- id: busy-indicator
+  hooks: ["contentItem"]
+- id: busy-indicator-content
+  hooks: ["pen", "fill", "running"]
+- id: page-indicator
+  hooks: ["delegate", "contentItem"]
+- id: page-indicator-delegate
+  hooks: ["color", "radius", "opacity"]
+- id: scroll-bar
+  hooks: ["contentItem", "background", "control.active", "control.policy"]
+- id: scroll-indicator
+  hooks: ["contentItem", "background", "control.active"]
+- id: scroll-view
+  hooks: ["ScrollBar.vertical", "ScrollBar.horizontal", "background", "contentItem"]
+- id: text-field
+  hooks: ["background", "placeholder", "control.activeFocus", "control.readOnly"]
+- id: text-field-context-menu
+  hooks: ["editor"]
+- id: text-area
+  hooks: ["background", "placeholder", "control.activeFocus"]
+- id: search-field
+  hooks: ["background", "contentItem", "searchIndicator.indicator", "clearIndicator.indicator", "popup"]
+- id: search-field-search-indicator
+  hooks: ["color", "ColorImage", "source"]
+- id: search-field-clear-indicator
+  hooks: ["color", "ColorImage", "source", "visible"]
+- id: search-field-popup
+  hooks: ["background", "contentItem"]
+- id: search-field-delegate
+  hooks: ["contentItem", "highlighted"]
+- id: label
+  hooks: ["color", "linkColor"]
+- id: frame
+  hooks: ["background", "background.border.color"]
+- id: group-box
+  hooks: ["label", "background", "control.title"]
+- id: pane
+  hooks: ["background"]
+- id: page
+  hooks: ["background", "header", "footer"]
+- id: application-window
+  hooks: ["color", "header", "footer", "overlay"]
+- id: popup
+  hooks: ["background", "T.Overlay.modal", "T.Overlay.modeless"]
+- id: menu
+  hooks: ["background", "contentItem", "delegate", "T.Overlay.modal", "T.Overlay.modeless"]
+- id: menu-item
+  hooks: ["background", "contentItem", "indicator", "arrow", "control.highlighted"]
+- id: menu-item-indicator
+  hooks: ["visible", "source", "color", "ColorImage"]
+- id: menu-item-arrow
+  hooks: ["visible", "source", "color", "ColorImage"]
+- id: menu-bar
+  hooks: ["background", "contentItem", "delegate"]
+- id: menu-bar-item
+  hooks: ["background", "contentItem", "control.highlighted"]
+- id: menu-separator
+  hooks: ["contentItem"]
+- id: tool-bar
+  hooks: ["background", "contentItem"]
+- id: tool-separator
+  hooks: ["contentItem", "vertical", "horizontal"]
+- id: tool-tip
+  hooks: ["background", "contentItem"]
+- id: tab-bar
+  hooks: ["background", "contentItem"]
+- id: swipe-view
+  hooks: ["contentItem", "background"]
+- id: stack-view
+  hooks: ["pushEnter", "pushExit", "popEnter", "popExit", "replaceEnter", "replaceExit"]
+- id: split-view
+  hooks: ["handle"]
+- id: split-view-handle
+  hooks: ["color", "border.color", "border.width"]
+- id: drawer
+  hooks: ["background", "enter", "exit", "T.Overlay.modal", "T.Overlay.modeless"]
+- id: dialog
+  hooks: ["background", "header", "footer", "T.Overlay.modal", "T.Overlay.modeless"]
+- id: dialog-button-box
+  hooks: ["background", "contentItem", "delegate"]
+- id: tumbler
+  hooks: ["contentItem", "delegate", "background"]
+- id: tumbler-delegate
+  hooks: ["color", "opacity", "font"]
+- id: tumbler-view
+  hooks: ["path", "model", "delegate"]
+- id: horizontal-header-view
+  hooks: ["delegate"]
+- id: horizontal-header-view-delegate
+  hooks: ["background", "contentItem", "control.highlighted"]
+- id: vertical-header-view
+  hooks: ["delegate"]
+- id: vertical-header-view-delegate
+  hooks: ["background", "contentItem", "control.highlighted"]
+- id: table-view-delegate
+  hooks: ["background", "contentItem", "TableView.editDelegate", "control.current", "control.highlighted"]
+- id: tree-view-delegate
+  hooks: ["indicator", "background", "contentItem", "TableView.editDelegate", "control.current", "control.highlighted"]
+- id: tree-view-delegate-indicator
+  hooks: ["ColorImage", "rotation", "source", "color"]
+- id: selection-rectangle
+  hooks: ["topLeftHandle", "bottomRightHandle"]
+- id: selection-rectangle-handle
+  hooks: ["color", "border.color", "border.width", "radius"]
+- id: basic-palette
+  hooks: []

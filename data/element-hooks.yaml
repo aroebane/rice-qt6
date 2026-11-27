@@ -1,0 +1,326 @@
+# The element ids and the QStyle hooks of the Qt 6 widgets, taken from data/elements.yaml (the manifest is
+# authoritative). A hook is a QStyle enumerator the widget's drawing, metrics or layout goes through
+# (PE_ primitive, CE_ control, CC_ complex control, SC_ sub-control, SE_ sub-element, PM_ pixel metric,
+# SH_ style hint, SP_ standard pixmap, CT_ contents size). The build turns this into a C++ table;
+# [Element.<id>] overrides are checked against the ids. An id with `hooks: []` has no QStyle call of its
+# own (a parent or a primitive draws it); an override for it is accepted and reported as not applicable.
+- id: frame
+  hooks: ["PE_Frame", "PE_FrameWindow", "PE_FrameButtonBevel", "PE_Widget", "CE_ShapedFrame", "SE_FrameContents", "SE_FrameLayoutItem", "SE_ShapedFrameContents", "PM_DefaultFrameWidth"]
+- id: focus-frame
+  hooks: ["CE_FocusFrame", "PE_FrameFocusRect", "SH_FocusFrame_Mask", "SH_FocusFrame_AboveWidget", "PM_FocusFrameHMargin", "PM_FocusFrameVMargin"]
+- id: label
+  hooks: ["SE_LabelLayoutItem"]
+- id: lcd-number
+  hooks: []
+- id: stacked-widget
+  hooks: []
+- id: splash-screen
+  hooks: []
+- id: tooltip
+  hooks: ["PE_PanelTipLabel", "PM_ToolTipLabelFrameWidth", "SH_ToolTipLabel_Opacity", "SH_ToolTip_WakeUpDelay", "SH_ToolTip_FallAsleepDelay"]
+- id: whats-this
+  hooks: []
+- id: whats-this-popup
+  hooks: []
+- id: balloon-tip
+  hooks: ["SP_MessageBoxInformation", "SP_MessageBoxWarning", "SP_MessageBoxCritical", "SP_TitleBarCloseButton"]
+- id: balloon-tip-icon
+  hooks: []
+- id: balloon-tip-title
+  hooks: []
+- id: balloon-tip-message
+  hooks: []
+- id: balloon-tip-close
+  hooks: []
+- id: push-button
+  hooks: ["PE_PanelButtonCommand", "PE_PanelButtonBevel", "PE_FrameDefaultButton", "CE_PushButton", "CE_PushButtonBevel", "CE_PushButtonLabel", "SE_PushButtonContents", "SE_PushButtonFocusRect", "SE_PushButtonBevel", "SE_PushButtonLayoutItem", "CT_PushButton", "SH_Button_FocusPolicy", "PM_ButtonMargin", "PM_ButtonDefaultIndicator", "PM_ButtonShiftHorizontal", "PM_ButtonIconSize"]
+- id: command-link-button
+  hooks: []
+- id: check-box
+  hooks: ["PE_IndicatorCheckBox", "CE_CheckBox", "CE_CheckBoxLabel", "SE_CheckBoxIndicator", "SE_CheckBoxContents", "SE_CheckBoxFocusRect", "SE_CheckBoxClickRect", "SE_CheckBoxLayoutItem", "CT_CheckBox", "PM_IndicatorWidth", "PM_IndicatorHeight", "PM_CheckBoxLabelSpacing"]
+- id: radio-button
+  hooks: ["PE_IndicatorRadioButton", "CE_RadioButton", "CE_RadioButtonLabel", "SE_RadioButtonIndicator", "SE_RadioButtonContents", "SE_RadioButtonFocusRect", "SE_RadioButtonClickRect", "SE_RadioButtonLayoutItem", "CT_RadioButton", "PM_ExclusiveIndicatorWidth", "PM_ExclusiveIndicatorHeight", "PM_RadioButtonLabelSpacing"]
+- id: tool-button
+  hooks: ["CC_ToolButton", "PE_PanelButtonTool", "PE_FrameButtonTool", "PE_IndicatorButtonDropDown", "CE_ToolButtonLabel", "SE_ToolButtonLayoutItem", "CT_ToolButton", "PM_MenuButtonIndicator"]
+- id: tool-button-main
+  hooks: ["SC_ToolButton"]
+- id: tool-button-menu
+  hooks: ["SC_ToolButtonMenu"]
+- id: combo-box
+  hooks: ["CC_ComboBox", "CE_ComboBoxLabel", "SE_ComboBoxFocusRect", "SE_ComboBoxLayoutItem", "CT_ComboBox", "SH_ComboBox_PopupFrameStyle", "SH_ComboBox_LayoutDirection", "SH_ComboBox_AllowWheelScrolling", "PM_ComboBoxFrameWidth"]
+- id: combo-box-frame
+  hooks: ["SC_ComboBoxFrame"]
+- id: combo-box-edit
+  hooks: ["SC_ComboBoxEditField"]
+- id: combo-box-arrow
+  hooks: ["SC_ComboBoxArrow"]
+- id: combo-box-popup
+  hooks: ["SC_ComboBoxListBoxPopup"]
+- id: font-combo-box
+  hooks: []
+- id: line-edit
+  hooks: ["PE_PanelLineEdit", "PE_FrameLineEdit", "SE_LineEditContents", "CT_LineEdit", "SH_LineEdit_PasswordCharacter", "SH_LineEdit_PasswordMaskDelay", "PM_LineEditIconSize", "PM_LineEditIconMargin"]
+- id: arrow
+  hooks: ["PE_IndicatorArrowDown", "PE_IndicatorArrowLeft", "PE_IndicatorArrowRight", "PE_IndicatorArrowUp"]
+- id: spin-box
+  hooks: ["CC_SpinBox", "PE_IndicatorSpinPlus", "PE_IndicatorSpinMinus", "SE_SpinBoxLayoutItem", "CT_SpinBox", "PM_SpinBoxSliderHeight", "PM_SpinBoxFrameWidth", "SH_SpinBox_ClickAutoRepeatRate", "SH_SpinBox_ClickAutoRepeatThreshold", "SH_SpinBox_KeyPressAutoRepeatRate", "SH_SpinBox_ButtonsInsideFrame", "SH_SpinBox_SelectOnStep", "SH_SpinBox_StepModifier", "SH_SpinControls_DisableOnBounds"]
+- id: spin-box-up
+  hooks: ["SC_SpinBoxUp", "PE_IndicatorSpinUp"]
+- id: spin-box-down
+  hooks: ["SC_SpinBoxDown", "PE_IndicatorSpinDown"]
+- id: spin-box-frame
+  hooks: ["SC_SpinBoxFrame"]
+- id: spin-box-edit
+  hooks: ["SC_SpinBoxEditField"]
+- id: date-time-edit
+  hooks: ["SE_DateTimeEditLayoutItem"]
+- id: date-edit
+  hooks: []
+- id: time-edit
+  hooks: []
+- id: key-sequence-edit
+  hooks: []
+- id: key-sequence-edit-line
+  hooks: []
+- id: slider
+  hooks: ["CC_Slider", "SE_SliderFocusRect", "SE_SliderLayoutItem", "CT_Slider", "PM_SliderThickness", "PM_SliderLength", "PM_SliderControlThickness", "PM_SliderTickmarkOffset", "SH_Slider_AbsoluteSetButtons", "SH_Slider_PageSetButtons"]
+- id: slider-groove
+  hooks: ["SC_SliderGroove"]
+- id: slider-handle
+  hooks: ["SC_SliderHandle"]
+- id: slider-ticks
+  hooks: ["SC_SliderTickmarks"]
+- id: scroll-bar
+  hooks: ["CC_ScrollBar", "CE_ScrollBarAddLine", "CE_ScrollBarSubLine", "CE_ScrollBarAddPage", "CE_ScrollBarSubPage", "CE_ScrollBarSlider", "CE_ScrollBarFirst", "CE_ScrollBarLast", "CT_ScrollBar", "PM_ScrollBarExtent", "PM_ScrollBarSliderMin", "SH_ScrollBar_ContextMenu", "SH_ScrollBar_RollBetweenButtons", "SH_ScrollBar_Transient"]
+- id: scroll-bar-add-line
+  hooks: ["SC_ScrollBarAddLine"]
+- id: scroll-bar-sub-line
+  hooks: ["SC_ScrollBarSubLine"]
+- id: scroll-bar-add-page
+  hooks: ["SC_ScrollBarAddPage"]
+- id: scroll-bar-sub-page
+  hooks: ["SC_ScrollBarSubPage"]
+- id: scroll-bar-first
+  hooks: ["SC_ScrollBarFirst"]
+- id: scroll-bar-last
+  hooks: ["SC_ScrollBarLast"]
+- id: scroll-bar-slider
+  hooks: ["SC_ScrollBarSlider"]
+- id: scroll-bar-groove
+  hooks: ["SC_ScrollBarGroove"]
+- id: progress-bar
+  hooks: ["CE_ProgressBar", "CE_ProgressBarGroove", "CE_ProgressBarContents", "CE_ProgressBarLabel", "PE_IndicatorProgressChunk", "SE_ProgressBarGroove", "SE_ProgressBarContents", "SE_ProgressBarLabel", "SE_ProgressBarLayoutItem", "CT_ProgressBar", "PM_ProgressBarChunkWidth"]
+- id: dial
+  hooks: ["CC_Dial", "SH_Dial_BackgroundRole"]
+- id: dial-groove
+  hooks: ["SC_DialGroove"]
+- id: dial-handle
+  hooks: ["SC_DialHandle"]
+- id: dial-tickmarks
+  hooks: ["SC_DialTickmarks"]
+- id: tab-bar
+  hooks: ["CE_TabBarTab", "CE_TabBarTabShape", "CE_TabBarTabLabel", "PE_FrameTabBarBase", "SE_TabBarTabLeftButton", "SE_TabBarTabRightButton", "SE_TabBarTabText", "CT_TabBarTab", "SH_TabBar_Alignment", "SH_TabBar_ElideMode", "SH_TabBar_CloseButtonPosition", "SH_TabBar_ChangeCurrentDelay", "SH_TabBar_AllowWheelScrolling", "PM_TabBarTabOverlap", "PM_TabBarTabVSpace", "PM_TabBarTabHSpace", "PM_TabBarTabShiftHorizontal", "PM_TabBarTabShiftVertical", "PM_TabBarScrollButtonWidth", "PM_TabBar_ScrollButtonOverlap", "PM_TabCloseIndicatorWidth", "PM_TabBarIconSize", "PM_TabBarBaseHeight", "PM_TabBarBaseOverlap"]
+- id: tab-bar-close-button
+  hooks: ["PE_IndicatorTabClose"]
+- id: tab-bar-scroll-left
+  hooks: ["SE_TabBarScrollLeftButton"]
+- id: tab-bar-scroll-right
+  hooks: ["SE_TabBarScrollRightButton"]
+- id: tab-bar-tear
+  hooks: ["PE_IndicatorTabTear", "PE_IndicatorTabTearLeft", "PE_IndicatorTabTearRight", "SE_TabBarTearIndicator", "SE_TabBarTearIndicatorLeft", "SE_TabBarTearIndicatorRight"]
+- id: tab-widget
+  hooks: ["PE_FrameTabWidget", "SE_TabWidgetTabBar", "SE_TabWidgetTabPane", "SE_TabWidgetTabContents", "SE_TabWidgetLeftCorner", "SE_TabWidgetRightCorner", "SE_TabWidgetLayoutItem", "CT_TabWidget", "SH_TabWidget_DefaultTabPosition"]
+- id: tool-box
+  hooks: ["CE_ToolBoxTab", "CE_ToolBoxTabShape", "CE_ToolBoxTabLabel", "SE_ToolBoxTabContents"]
+- id: menu
+  hooks: ["PE_FrameMenu", "PE_PanelMenu", "PE_IndicatorMenuCheckMark", "CE_MenuItem", "CE_MenuVMargin", "CE_MenuHMargin", "CE_MenuEmptyArea", "CT_MenuItem", "CT_Menu", "PM_MenuPanelWidth", "PM_MenuHMargin", "PM_MenuVMargin", "PM_MenuDesktopFrameWidth", "PM_MenuTearoffHeight", "PM_MenuScrollerHeight", "PM_SubMenuOverlap", "SH_Menu_KeyboardSearch", "SH_Menu_SubMenuPopupDelay", "SH_Menu_SloppySubMenus", "SH_Menu_SubMenuUniDirection", "SH_Menu_SubMenuUniDirectionFailCount", "SH_Menu_SubMenuSloppySelectOtherActions", "SH_Menu_SubMenuSloppyCloseTimeout", "SH_Menu_SubMenuResetWhenReenteringParent", "SH_Menu_SubMenuDontStartSloppyOnLeave", "SH_Menu_SelectionWrap", "SH_Menu_FillScreenWithScroll", "SH_Menu_SupportsSections"]
+- id: menu-scroller
+  hooks: ["CE_MenuScroller"]
+- id: menu-tearoff
+  hooks: ["CE_MenuTearoff"]
+- id: menu-separator
+  hooks: []
+- id: menu-bar
+  hooks: ["PE_PanelMenuBar", "CE_MenuBarItem", "CE_MenuBarEmptyArea", "CT_MenuBar", "CT_MenuBarItem", "PM_MenuBarPanelWidth", "PM_MenuBarVMargin", "PM_MenuBarHMargin", "PM_MenuBarItemSpacing", "SH_MenuBar_AltKeyNavigation"]
+- id: header-view
+  hooks: ["CE_Header", "CE_HeaderEmptyArea", "PE_IndicatorHeaderArrow", "SE_HeaderLabel", "SE_HeaderArrow", "CT_HeaderSection", "SH_Header_ArrowAlignment", "PM_HeaderMargin", "PM_HeaderMarkSize", "PM_HeaderGripMargin", "PM_HeaderDefaultSectionSizeHorizontal", "PM_HeaderDefaultSectionSizeVertical"]
+- id: header-section
+  hooks: ["CE_HeaderSection"]
+- id: header-section-label
+  hooks: ["CE_HeaderLabel"]
+- id: group-box
+  hooks: ["CC_GroupBox", "PE_FrameGroupBox", "SE_GroupBoxLayoutItem", "CT_GroupBox", "SH_GroupBox_TextLabelVerticalAlignment", "SH_GroupBox_TextLabelColor"]
+- id: group-box-checkbox
+  hooks: ["SC_GroupBoxCheckBox"]
+- id: group-box-label
+  hooks: ["SC_GroupBoxLabel"]
+- id: group-box-contents
+  hooks: ["SC_GroupBoxContents"]
+- id: group-box-frame
+  hooks: ["SC_GroupBoxFrame"]
+- id: dock-widget
+  hooks: ["CE_DockWidgetTitle", "PE_FrameDockWidget", "PE_IndicatorDockWidgetResizeHandle", "SE_DockWidgetCloseButton", "SE_DockWidgetFloatButton", "SE_DockWidgetTitleBarText", "SE_DockWidgetIcon", "PM_DockWidgetFrameWidth", "PM_DockWidgetSeparatorExtent", "PM_DockWidgetHandleExtent", "PM_DockWidgetTitleMargin", "PM_DockWidgetTitleBarButtonMargin", "SH_DockWidget_ButtonsHaveFrame"]
+- id: toolbar
+  hooks: ["CE_ToolBar", "PE_PanelToolBar", "PE_IndicatorToolBarHandle", "PE_IndicatorToolBarSeparator", "PM_ToolBarFrameWidth", "PM_ToolBarItemSpacing", "PM_ToolBarItemMargin", "PM_ToolBarIconSize", "PM_ToolBarHandleExtent", "PM_ToolBarSeparatorExtent", "SH_ToolBar_Movable", "SH_ToolButtonStyle"]
+- id: toolbar-handle
+  hooks: ["SE_ToolBarHandle"]
+- id: toolbar-extension
+  hooks: ["PM_ToolBarExtensionExtent"]
+- id: splitter
+  hooks: ["CE_Splitter", "CT_Splitter", "PM_SplitterWidth", "SH_Splitter_OpaqueResize"]
+- id: size-grip
+  hooks: ["CE_SizeGrip", "CT_SizeGrip", "PM_SizeGripSize"]
+- id: rubber-band
+  hooks: ["CE_RubberBand", "SH_RubberBand_Mask"]
+- id: status-bar
+  hooks: ["PE_PanelStatusBar", "PE_FrameStatusBarItem"]
+- id: scroll-area
+  hooks: ["PE_PanelScrollAreaCorner", "PM_ScrollView_ScrollBarSpacing", "PM_ScrollView_ScrollBarOverlap"]
+- id: scroll-area-bar-container
+  hooks: []
+- id: item-view
+  hooks: ["PE_PanelItemViewItem", "PE_PanelItemViewRow", "PE_IndicatorItemViewItemCheck", "PE_IndicatorItemViewItemDrop", "CE_ItemViewItem", "SE_ItemViewItemCheckIndicator", "SE_ItemViewItemDecoration", "SE_ItemViewItemText", "SE_ItemViewItemFocusRect", "CT_ItemViewItem", "SH_ItemView_EllipsisLocation", "SH_ItemView_ShowDecorationSelected", "SH_ItemView_ActivateItemOnSingleClick", "SH_ItemView_MovementWithoutUpdatingSelection", "SH_ItemView_ArrowKeysNavigateIntoChildren", "SH_ItemView_DrawDelegateFrame", "SH_ItemView_ScrollMode"]
+- id: list-view
+  hooks: ["PM_ListViewIconSize", "PM_IconViewIconSize", "PM_LargeIconSize", "PM_SmallIconSize"]
+- id: tree-view
+  hooks: ["PE_IndicatorBranch", "SE_TreeViewDisclosureItem", "SH_ListViewExpand_SelectMouseType", "PM_TreeViewIndentation"]
+- id: table-view
+  hooks: ["SH_Table_GridLineColor", "SH_Table_AlwaysDrawLeftTopGridLines"]
+- id: column-view
+  hooks: ["PE_IndicatorColumnViewArrow"]
+- id: column-view-grip
+  hooks: ["CE_ColumnViewGrip"]
+- id: column-view-preview-column
+  hooks: []
+- id: undo-view
+  hooks: []
+- id: completer
+  hooks: []
+- id: completer-popup
+  hooks: []
+- id: title-bar
+  hooks: ["CC_TitleBar", "PM_TitleBarHeight", "PM_TitleBarButtonSize", "PM_TitleBarButtonIconSize", "SH_TitleBar_AutoRaise", "SH_TitleBar_ModifyNotification", "SH_TitleBar_ShowToolTipsOnButtons", "SC_TitleBarSysMenu", "SC_TitleBarMinButton", "SC_TitleBarMaxButton", "SC_TitleBarCloseButton", "SC_TitleBarNormalButton", "SC_TitleBarShadeButton", "SC_TitleBarUnshadeButton", "SC_TitleBarContextHelpButton", "SC_TitleBarLabel"]
+- id: mdi-area
+  hooks: ["CC_MdiControls", "CT_MdiControls", "SC_MdiMinButton", "SC_MdiNormalButton", "SC_MdiCloseButton", "PM_MdiSubWindowFrameWidth", "PM_MdiSubWindowMinimizedWidth"]
+- id: mdi-sub-window
+  hooks: []
+- id: dialog
+  hooks: ["SH_DialogButtonLayout", "SH_DialogButtons_DefaultButton"]
+- id: dialog-button-box
+  hooks: ["CT_DialogButtons", "SH_DialogButtonBox_ButtonsHaveIcons", "PM_DialogButtonsSeparator", "PM_DialogButtonsButtonWidth", "PM_DialogButtonsButtonHeight"]
+- id: message-box
+  hooks: ["PM_MessageBoxIconSize", "SH_MessageBox_CenterButtons", "SH_MessageBox_TextInteractionFlags", "SH_MessageBox_UseBorderForButtonSpacing"]
+- id: wizard
+  hooks: ["SH_WizardStyle"]
+- id: wizard-header
+  hooks: []
+- id: wizard-vista-back-button
+  hooks: []
+- id: wizard-vista-helper
+  hooks: []
+- id: file-dialog
+  hooks: []
+- id: file-dialog-sidebar
+  hooks: []
+- id: file-dialog-sidebar-delegate
+  hooks: []
+- id: file-dialog-combo
+  hooks: []
+- id: file-dialog-line-edit
+  hooks: []
+- id: file-dialog-list
+  hooks: []
+- id: file-dialog-tree
+  hooks: []
+- id: color-dialog
+  hooks: []
+- id: color-picker
+  hooks: []
+- id: color-luminance-picker
+  hooks: []
+- id: color-shower
+  hooks: []
+- id: color-well-array
+  hooks: []
+- id: font-dialog
+  hooks: ["SH_FontDialog_SelectAssociatedText"]
+- id: font-dialog-family-edit
+  hooks: []
+- id: font-dialog-family-list
+  hooks: []
+- id: font-dialog-style-edit
+  hooks: []
+- id: font-dialog-style-list
+  hooks: []
+- id: font-dialog-size-edit
+  hooks: []
+- id: font-dialog-size-list
+  hooks: []
+- id: font-dialog-effects
+  hooks: []
+- id: font-dialog-strikeout
+  hooks: []
+- id: font-dialog-underline
+  hooks: []
+- id: font-dialog-sample
+  hooks: []
+- id: font-dialog-sample-edit
+  hooks: []
+- id: font-dialog-writing-system
+  hooks: []
+- id: font-dialog-button-box
+  hooks: []
+- id: font-dialog-accel-labels
+  hooks: []
+- id: input-dialog
+  hooks: []
+- id: input-dialog-label
+  hooks: []
+- id: input-dialog-line-edit
+  hooks: []
+- id: input-dialog-plain-text-edit
+  hooks: []
+- id: input-dialog-combo-box
+  hooks: []
+- id: input-dialog-list-view
+  hooks: []
+- id: input-dialog-int-spin-box
+  hooks: []
+- id: input-dialog-double-spin-box
+  hooks: []
+- id: input-dialog-button-box
+  hooks: []
+- id: progress-dialog
+  hooks: ["SH_ProgressDialog_TextLabelAlignment", "SH_ProgressDialog_CenterCancelButton"]
+- id: print-dialog
+  hooks: ["SP_MessageBoxWarning"]
+- id: print-preview-dialog
+  hooks: []
+- id: text-edit
+  hooks: ["SH_BlinkCursorWhenTextSelected", "SH_TextControl_FocusIndicatorTextCharFormat", "PM_TextCursorWidth"]
+- id: plain-text-edit
+  hooks: []
+- id: text-browser
+  hooks: []
+- id: unicode-control-menu
+  hooks: []
+- id: calendar-widget
+  hooks: []
+- id: calendar-nav-bar
+  hooks: []
+- id: calendar-prev-month
+  hooks: []
+- id: calendar-next-month
+  hooks: []
+- id: calendar-month-button
+  hooks: []
+- id: calendar-month-menu
+  hooks: []
+- id: calendar-year-button
+  hooks: []
+- id: calendar-year-edit
+  hooks: []
+- id: calendar-view
+  hooks: []
+- id: unassigned-hooks
+  hooks: ["PE_CustomBase", "CE_CustomBase", "CC_CustomBase", "SC_CustomBase", "SE_CustomBase", "SH_CustomBase", "PM_CustomBase", "CT_CustomBase", "SC_All", "SC_None"]

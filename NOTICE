@@ -1,0 +1,7 @@
+rice-qt6 is distributed under GPL-3.0-or-later (see LICENSE).
+
+Dependencies, linked and not bundled:
+
+  rice-colors  GPL-3.0-or-later
+  rice-ini     GPL-3.0-or-later
+  Qt 6         LGPL-3.0-only, or GPL-2.0-only / GPL-3.0-only
